@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BigQuery Release Notes | Live Updates & Tweet Broadcaster</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>BigQuery Release Notes</h1>
+          <p class="subtitle">Official Atom Feed &bull; Live Updates &bull; Social Broadcaster</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Last updated badge -->
+        <div class="status-badge" id="lastUpdatedBadge" title="Last fetched from Google Cloud">
+          <span class="status-dot"></span>
+          <span id="lastUpdatedText">Connecting to feed...</span>
+        </div>
+
+        <!-- Refresh button with animated spinner -->
+        <button id="refreshBtn" class="btn btn-primary" title="Fetch latest release notes">
+          <svg class="icon spinner-icon" id="refreshSpinner" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M23 4v6h-6"></path>
+            <path d="M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span id="refreshBtnText">Refresh</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="btn btn-icon" title="Toggle Light / Dark theme">
+          <svg class="icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <!-- Controls & Filter Toolbar -->
+    <section class="toolbar-section">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search features, ML functions, SQL, dates..." autocomplete="off">
+        <button id="clearSearchBtn" class="clear-btn hidden" title="Clear search">&times;</button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-filters" id="categoryFilters">
+        <button class="filter-pill active" data-category="all">All <span class="pill-count" id="countAll">0</span></button>
+        <button class="filter-pill" data-category="Feature">🚀 Features <span class="pill-count" id="countFeature">0</span></button>
+        <button class="filter-pill" data-category="Change">🔄 Changes <span class="pill-count" id="countChange">0</span></button>
+        <button class="filter-pill" data-category="Announcement">📢 Announcements <span class="pill-count" id="countAnnouncement">0</span></button>
+        <button class="filter-pill" data-category="Deprecated">⚠️ Deprecated <span class="pill-count" id="countDeprecated">0</span></button>
+        <button class="filter-pill" data-category="Issue">🛠️ Issues <span class="pill-count" id="countIssue">0</span></button>
+        <button class="filter-pill" data-category="Security">🔒 Security <span class="pill-count" id="countSecurity">0</span></button>
+      </div>
+    </section>
+
+    <!-- Batch Selection Bar (Appears when items are selected) -->
+    <section class="selection-bar hidden" id="selectionBar">
+      <div class="selection-info">
+        <span class="selection-badge" id="selectedCountBadge">0</span> updates selected
+      </div>
+      <div class="selection-actions">
+        <button id="tweetSelectedBtn" class="btn btn-tweet">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Tweet Selected (<span id="btnSelectedCount">0</span>)
+        </button>
+        <button id="clearSelectionBtn" class="btn btn-secondary">Deselect All</button>
+      </div>
+    </section>
+
+    <!-- Release Notes Feed Section -->
+    <section class="feed-section">
+      <!-- Loading State -->
+      <div id="loadingState" class="state-container">
+        <div class="large-spinner"></div>
+        <h3>Fetching BigQuery Release Notes</h3>
+        <p>Parsing feed from <code>docs.cloud.google.com/feeds/bigquery-release-notes.xml</code>...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="state-container hidden">
+        <div class="error-icon">⚠️</div>
+        <h3>Unable to load release notes</h3>
+        <p id="errorMessage">An unexpected error occurred while fetching the feed.</p>
+        <button id="retryBtn" class="btn btn-primary">Try Again</button>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyState" class="state-container hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>No matching release notes</h3>
+        <p>Try searching for a different keyword or selecting another category filter.</p>
+        <button id="resetFilterBtn" class="btn btn-secondary">Reset Filters</button>
+      </div>
+
+      <!-- Feed Entries Container -->
+      <div id="feedEntries" class="feed-entries"></div>
+    </section>
+  </main>
+
+  <!-- Tweet Composer Modal -->
+  <div class="modal-overlay hidden" id="tweetModalOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="x-icon-wrap">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </div>
+          <h2>Tweet Release Update</h2>
+        </div>
+        <button class="modal-close-btn" id="closeModalBtn" title="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tweet-presets">
+          <span class="preset-label">Format Style:</span>
+          <button class="preset-btn active" data-style="catchy">🚀 Catchy</button>
+          <button class="preset-btn" data-style="concise">⚡ Concise</button>
+          <button class="preset-btn" data-style="tech">📊 Technical</button>
+        </div>
+
+        <div class="tweet-editor-wrapper">
+          <textarea id="tweetTextarea" rows="6" placeholder="Compose your tweet..."></textarea>
+          
+          <div class="tweet-editor-footer">
+            <div class="char-count-wrap">
+              <div class="char-progress-ring">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle class="ring-bg" cx="12" cy="12" r="10" stroke-width="2.5"></circle>
+                  <circle class="ring-fg" id="charProgressCircle" cx="12" cy="12" r="10" stroke-width="2.5"></circle>
+                </svg>
+              </div>
+              <span id="charCount">0</span> / 280
+            </div>
+            <div class="link-preview-pill" id="tweetLinkPill" title="Documentation Link">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span id="tweetLinkDomain">cloud.google.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected item preview preview -->
+        <div class="source-preview" id="sourcePreviewBox">
+          <div class="source-preview-header">
+            <span class="preview-badge" id="modalCategoryBadge">Feature</span>
+            <span class="preview-date" id="modalDate">August 20, 2026</span>
+          </div>
+          <p class="preview-text" id="modalSummaryText"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="copyTweetBtn" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy Text
+        </button>
+        <button id="publishTweetBtn" class="btn btn-tweet">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Post to X (Twitter)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
