@@ -1,12 +1,10 @@
-# Byte-compiled / optimized / DLL files
+# ==========================================
+# Python & Bytecode
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
 .Python
 build/
 develop-eggs/
@@ -26,7 +24,9 @@ share/python-wheels/
 *.egg
 MANIFEST
 
+# ==========================================
 # Virtual Environments
+# ==========================================
 venv/
 .venv/
 env/
@@ -36,7 +36,18 @@ myenv/
 env.bak/
 venv.bak/
 
-# Jupyter Notebook & Data Science
+# ==========================================
+# Flask & Web Application Files
+# ==========================================
+instance/
+.webassets-cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# Jupyter & Data Science Artifacts
+# ==========================================
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
 .ipython/
@@ -44,7 +55,9 @@ venv.bak/
 catboost_info/
 wandb/
 
+# ==========================================
 # Environment Variables & Secrets
+# ==========================================
 .env
 .env.local
 .env.*.local
@@ -54,7 +67,9 @@ wandb/
 *.cert
 secrets.json
 
-# Operating System Files
+# ==========================================
+# macOS System Files
+# ==========================================
 .DS_Store
 .DS_Store?
 ._*
@@ -63,8 +78,11 @@ secrets.json
 Thumbs.db
 ehthumbs.db
 
-# IDE & Editor Configurations
+# ==========================================
+# IDE, Editor & AI Assistant Directories
+# ==========================================
 .vscode/
+.vscode-shared/
 .idea/
 *.swp
 *.swo
@@ -75,8 +93,19 @@ ehthumbs.db
 .claude.json
 .codex/
 .copilot/
+.kimi-code/
+.idlerc/
 
-# Logs & Temp files
+# ==========================================
+# Shell, Logs, Caches & Temporary Files
+# ==========================================
 *.log
+.zsh_history
+.zsh_sessions/
+.python_history
+.npm/
+.cache/
+.local/
+node_modules/
 tmp/
 temp/
