@@ -133,6 +133,61 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Font Family Themes */
+body.font-bevietnam {
+  --font-main: 'Be Vietnam Pro', -apple-system, sans-serif;
+  --font-heading: 'Be Vietnam Pro', -apple-system, sans-serif;
+}
+body.font-jakarta {
+  --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+body.font-outfit {
+  --font-main: 'Outfit', -apple-system, sans-serif;
+  --font-heading: 'Outfit', -apple-system, sans-serif;
+}
+body.font-inter {
+  --font-main: 'Inter', -apple-system, sans-serif;
+  --font-heading: 'Inter', -apple-system, sans-serif;
+}
+body.font-mono {
+  --font-main: 'JetBrains Mono', monospace;
+  --font-heading: 'JetBrains Mono', monospace;
+}
+
+/* Font Selector Dropdown */
+.font-selector-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  transition: border-color 0.15s ease;
+}
+
+.font-selector-wrap:hover {
+  border-color: var(--border-strong);
+}
+
+.font-select {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+}
+
+.font-select option {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+}
+
 /* ========================================================
    Header
    ======================================================== */

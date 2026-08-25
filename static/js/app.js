@@ -66,12 +66,14 @@
     tweetLinkDomain: document.getElementById('tweetLinkDomain'),
     copyTweetBtn: document.getElementById('copyTweetBtn'),
     publishTweetBtn: document.getElementById('publishTweetBtn'),
+    fontSelect: document.getElementById('fontSelect'),
     toastContainer: document.getElementById('toastContainer')
   };
 
   // Initialize
   function init() {
     setupTheme();
+    setupFont();
     bindEvents();
     fetchFeed();
   }
@@ -105,11 +107,37 @@
     }
   }
 
+  // Font Management
+  const FONT_CLASSES = ['font-bevietnam', 'font-jakarta', 'font-outfit', 'font-inter', 'font-mono'];
+
+  function setupFont() {
+    const savedFont = localStorage.getItem('bq_font') || 'font-bevietnam';
+    applyFontClass(savedFont);
+    if (elements.fontSelect) {
+      elements.fontSelect.value = savedFont;
+    }
+  }
+
+  function applyFontClass(fontClass) {
+    FONT_CLASSES.forEach(cls => document.body.classList.remove(cls));
+    document.body.classList.add(fontClass);
+  }
+
+  function changeFont(fontClass) {
+    applyFontClass(fontClass);
+    localStorage.setItem('bq_font', fontClass);
+    const selectedOption = elements.fontSelect.options[elements.fontSelect.selectedIndex];
+    showToast(`Đã đổi font: ${selectedOption ? selectedOption.text : fontClass} ✨`);
+  }
+
   // Event Listeners
   function bindEvents() {
     elements.refreshBtn.addEventListener('click', () => fetchFeed(true));
     elements.retryBtn.addEventListener('click', () => fetchFeed(false));
     elements.themeToggleBtn.addEventListener('click', toggleTheme);
+    if (elements.fontSelect) {
+      elements.fontSelect.addEventListener('change', (e) => changeFont(e.target.value));
+    }
 
     // Search
     elements.searchInput.addEventListener('input', (e) => {

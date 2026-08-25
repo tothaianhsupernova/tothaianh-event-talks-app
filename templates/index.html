@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body class="light-theme">
+<body class="light-theme font-bevietnam">
   <!-- Top Navigation Header -->
   <header class="app-header">
     <div class="header-container">
@@ -28,6 +28,22 @@
       </div>
 
       <div class="header-actions">
+        <!-- Font Family Selector -->
+        <div class="font-selector-wrap" title="Chọn phông chữ">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+            <line x1="9" y1="20" x2="15" y2="20"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          <select id="fontSelect" class="font-select">
+            <option value="font-bevietnam" selected>Be Vietnam Pro</option>
+            <option value="font-jakarta">Plus Jakarta Sans</option>
+            <option value="font-outfit">Outfit</option>
+            <option value="font-inter">Inter</option>
+            <option value="font-mono">JetBrains Mono</option>
+          </select>
+        </div>
+
         <!-- Last updated badge -->
         <div class="status-badge" id="lastUpdatedBadge" title="Last fetched from Google Cloud">
           <span class="status-dot"></span>
